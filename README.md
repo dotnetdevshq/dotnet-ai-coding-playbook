@@ -40,6 +40,7 @@ This playbook treats that as an engineering problem, not a prompting problem. It
 | API layer rules in `src/Api/AGENTS.md` | Done |
 | Application and domain rules in `src/Application/AGENTS.md` and `src/Domain/AGENTS.md` | Done |
 | Testing rules in `tests/AGENTS.md` | Done |
+| Contributing guide (`CONTRIBUTING.md`) | Done |
 | Companion guide on dotnetdevs.io: hub and four layer pages | Done |
 | Foundations page (repository setup, instruction files, the verification loop) | Planned |
 | UI layer (optional variant) | Later |
@@ -57,7 +58,7 @@ The rule files in this repository are the source of truth. The site shows a snap
 
 ## Contributing
 
-The project is not ready for outside contributions yet. Once the first version is in place, issues and pull requests will be welcome.
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains which changes fit the playbook, how to set up the solution, and how to write a rule. For a security problem, follow [SECURITY.md](SECURITY.md) instead of opening an issue.
 
 Branching follows trunk-based development:
 
