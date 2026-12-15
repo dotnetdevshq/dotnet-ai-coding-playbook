@@ -2,7 +2,7 @@
 
 Rules, guardrails, and a template that keep AI-written .NET code up to your standards.
 
-> **Status: early work in progress.** This repository was started in November 2026. The root rules, build guardrails, a solution skeleton, data access with EF Core, and the rules for all four layers and for the tests are in place. The companion guide and the optional UI layer are still planned. See [Roadmap](#roadmap) for what exists today.
+> **Status: version 1.** The root rules, build guardrails, a Clean Architecture sample solution, data access with EF Core, and the rules for all four layers and for the tests are in place. The companion guide is live at [dotnetdevs.io/playbook](https://dotnetdevs.io/playbook/). A Foundations page and the optional UI layer come later. See [Roadmap](#roadmap) for details.
 
 ## Why this exists
 
@@ -13,12 +13,12 @@ This playbook treats that as an engineering problem, not a prompting problem. It
 1. **Rules the agent reads**, so it knows how the codebase is meant to be built.
 2. **Guardrails the build enforces**, so a violation fails whether or not the agent read the rules.
 
-## What it will contain
+## What it contains
 
 - **Agent instructions in `AGENTS.md`.** One root file with the rules that apply everywhere, plus one file per layer with the rules for that layer only.
 - **Guardrails that work without any AI tool.** `.editorconfig`, analyzers with warnings treated as errors, architecture tests, and a CI workflow.
 - **A small Clean Architecture sample solution.** Domain, Application, Infrastructure (EF Core), and API projects with unit, integration, and architecture tests, so every rule has real code to apply to.
-- **The reasoning behind each rule**, in `docs/`, so you can decide which rules fit your team and adapt the rest.
+- **The reasoning behind each rule**, on the [playbook pages at dotnetdevs.io](https://dotnetdevs.io/playbook/), so you can decide which rules fit your team and adapt the rest.
 
 ## Principles
 
@@ -40,9 +40,20 @@ This playbook treats that as an engineering problem, not a prompting problem. It
 | API layer rules in `src/Api/AGENTS.md` | Done |
 | Application and domain rules in `src/Application/AGENTS.md` and `src/Domain/AGENTS.md` | Done |
 | Testing rules in `tests/AGENTS.md` | Done |
+| Companion guide on dotnetdevs.io: hub and four layer pages | Done |
+| Foundations page (repository setup, instruction files, the verification loop) | Planned |
 | UI layer (optional variant) | Later |
 
-A companion guide is planned for [dotnetdevs.io](https://dotnetdevs.io).
+## Companion guide
+
+The [.NET AI Coding Playbook on dotnetdevs.io](https://dotnetdevs.io/playbook/) explains the reasoning behind the rules, one page per layer:
+
+- [Data access (EF Core)](https://dotnetdevs.io/playbook/data-access/)
+- [API layer](https://dotnetdevs.io/playbook/api/)
+- [Application and domain](https://dotnetdevs.io/playbook/application-and-domain/)
+- [Testing](https://dotnetdevs.io/playbook/testing/)
+
+The rule files in this repository are the source of truth. The site shows a snapshot of them at one commit.
 
 ## Contributing
 
