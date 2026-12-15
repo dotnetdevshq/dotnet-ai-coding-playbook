@@ -9,14 +9,14 @@ These rules apply to code in `src/Domain`, in addition to the root `AGENTS.md`. 
 
 ## Dependencies
 
-- This project references no other project and no NuGet package. Do not add one. Why: business rules that depend on nothing can be read, tested, and reused without a database, a web server, or a framework upgrade getting in the way. An architecture test (`DomainUsesNoOtherLayerAndNoFramework`) fails the build when this is broken.
+- This project references no other project and no NuGet package. Do not add one. Why: business rules that depend on nothing can be read, tested, and reused without a database, a web server, or a framework upgrade getting in the way. An architecture test (`DomainUsesNoOtherLayerAndNoFramework`) fails the build when the project uses any assembly that is not part of .NET itself.
 - No EF Core attributes, no JSON attributes, no ASP.NET Core types. Mapping to tables lives in `Infrastructure`. Mapping to HTTP lives in `Api`.
 - If a rule seems to need a database lookup or another service, it does not belong in an entity. Say so, and put the orchestration in the application layer.
 
 ## Entities
 
 - An entity can never exist in an invalid state. Check every rule when the entity is created and when it changes, and throw when a rule is broken. See `TodoItem.Create`.
-- Create entities through a static factory method and keep the constructor private. Why: the factory has a name that says what happens, and there is one place where the creation rules live.
+- Create entities through a static factory method and keep the constructor private. Why: the factory has a name that says what happens, and there is one place where the creation rules live. An architecture test (`DomainClassesHaveNoPublicConstructors`) fails the build when a class in this project has a public constructor. Records are left out of that check.
 - No public setters. Change state through methods that are named after what happens in the business, such as `Complete`, not `SetCompletedAt`. Why: a setter lets any caller skip the rules. An architecture test (`DomainTypesHaveNoPublicSetters`) enforces this. Init-only properties are allowed, because they cannot change after creation.
 - Do not add a public parameterless constructor or a setter because a tool asks for one. EF Core and the serializers used in this solution do not need them.
 - Put limits such as `MaxTitleLength` in a public constant on the entity. Other layers read the constant instead of copying the number.
@@ -25,7 +25,7 @@ These rules apply to code in `src/Domain`, in addition to the root `AGENTS.md`. 
 ## Time, identifiers, and randomness
 
 - Never read the system clock here. No `DateTime.Now`, `DateTime.UtcNow`, `DateTimeOffset.UtcNow`, or `TimeProvider`. Take the time as a parameter, as `Create` and `Complete` do. Why: rules that depend on the current time cannot be tested reliably otherwise.
-- Use `DateTimeOffset`, not `DateTime`, for points in time. Why: a `DateTime` does not say which time zone it is in.
+- Use `DateTimeOffset`, not `DateTime`, for points in time. Why: a `DateTime` does not say which time zone it is in. An architecture test (`DomainUsesDateTimeOffsetForPointsInTime`) enforces this.
 - An entity creates its own identifier with `Guid.NewGuid()`. The database does not generate it. Why: the entity is complete before it is saved, so the application layer can return it or refer to it without a round trip.
 
 ## Errors
@@ -36,7 +36,7 @@ These rules apply to code in `src/Domain`, in addition to the root `AGENTS.md`. 
 
 ## Async and I/O
 
-- No `async`, no `Task`, no `CancellationToken`, no logging, and no file, network, or database access in this project. Domain code is plain, synchronous, in-memory code.
+- No `async`, no `Task`, no `CancellationToken`, no logging, and no file, network, or database access in this project. Domain code is plain, synchronous, in-memory code. An architecture test (`DomainHasNoAsyncCode`) fails the build when a member uses `Task` or `ValueTask`.
 
 ## Tests
 

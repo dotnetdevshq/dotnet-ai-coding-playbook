@@ -14,7 +14,7 @@ public sealed class LayerDependencyTests
 {
     private const string EntityFramework = "Microsoft.EntityFrameworkCore";
     private const string AspNetCore = "Microsoft.AspNetCore";
-    private const string MicrosoftExtensions = "Microsoft.Extensions";
+    private const string DependencyInjectionAbstractions = "Microsoft.Extensions.DependencyInjection.Abstractions";
 
     private static readonly Assembly DomainAssembly = typeof(TodoItem).Assembly;
     private static readonly Assembly ApplicationAssembly = typeof(TodoService).Assembly;
@@ -24,13 +24,22 @@ public sealed class LayerDependencyTests
     [Fact]
     public void DomainUsesNoOtherLayerAndNoFramework()
     {
-        AssertUsesNone(DomainAssembly, "Playbook.", EntityFramework, AspNetCore, MicrosoftExtensions);
+        // An allowlist, not a denylist: any package that is not part of .NET itself fails,
+        // including packages nobody thought to forbid.
+        AssertUsesOnly(DomainAssembly);
     }
 
     [Fact]
     public void ApplicationDoesNotUseInfrastructureApiOrFrameworks()
     {
         AssertUsesNone(ApplicationAssembly, "Playbook.Infrastructure", "Playbook.Api", EntityFramework, AspNetCore);
+    }
+
+    [Fact]
+    public void ApplicationUsesOnlyDomainAndDependencyInjectionAbstractions()
+    {
+        // A new package in the application layer must be added here on purpose, with a reason in the pull request.
+        AssertUsesOnly(ApplicationAssembly, "Playbook.Domain", DependencyInjectionAbstractions);
     }
 
     [Fact]
@@ -51,6 +60,26 @@ public sealed class LayerDependencyTests
     {
         // The API may reference Infrastructure to register its services, but it must not query the database itself.
         AssertUsesNone(ApiAssembly, EntityFramework);
+    }
+
+    private static void AssertUsesOnly(Assembly assembly, params string[] allowedAssemblies)
+    {
+        // Everything else must be part of .NET itself.
+        string[] violations = assembly.GetReferencedAssemblies()
+            .Select(reference => reference.Name ?? string.Empty)
+            .Where(name => !IsPartOfDotNet(name) && !allowedAssemblies.Contains(name, StringComparer.Ordinal))
+            .Order(StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.True(
+            violations.Length == 0,
+            $"{assembly.GetName().Name} must not depend on: {string.Join(", ", violations)}");
+    }
+
+    private static bool IsPartOfDotNet(string assemblyName)
+    {
+        return assemblyName is "System" or "netstandard" or "mscorlib"
+            || assemblyName.StartsWith("System.", StringComparison.Ordinal);
     }
 
     private static void AssertUsesNone(Assembly assembly, params string[] forbiddenPrefixes)

@@ -15,7 +15,7 @@ The sample uses minimal APIs. The rules below apply to controllers too, unless t
 - Do not use EF Core, a `DbContext`, or a repository in this project. Call an application service instead. An architecture test (`ApiDoesNotUseEntityFramework`) fails the build when EF Core is used here.
 - Do not use domain entities in this project. Accept request types defined here and return the DTOs that the application layer returns. Why: returning an entity exposes every field it has, now and in the future, and ties the public contract to the domain model. An architecture test (`ApiDoesNotUseDomain`) enforces this.
 - `Infrastructure` is referenced for one purpose: calling `AddInfrastructure` and `ApplyMigrationsAsync` in `Program.cs`. Do not use anything else from it.
-- Keep request types and endpoint classes `internal`. Nothing outside this project needs them.
+- Keep request types and endpoint classes `internal`. Nothing outside this project needs them. An architecture test (`ApiExposesNoTypesExceptProgram`) enforces this. `Program` stays public so that integration tests can start the API.
 
 ## Endpoints
 
