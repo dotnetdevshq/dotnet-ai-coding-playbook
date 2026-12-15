@@ -2,7 +2,7 @@
 
 Rules, guardrails, and a template that keep AI-written .NET code up to your standards.
 
-> **Status: version 1.** The root rules, build guardrails, a Clean Architecture sample solution, data access with EF Core, and the rules for all four layers and for the tests are in place. The companion guide is live at [dotnetdevs.io/playbook](https://dotnetdevs.io/playbook/). A Foundations page and the optional UI layer come later. See [Roadmap](#roadmap) for details.
+> **Status: version 1.** The root rules, build guardrails, a Clean Architecture sample solution, data access with EF Core, and the rules for all four layers and for the tests are in place. The companion guide is live at [dotnetdevs.io/playbook](https://dotnetdevs.io/playbook/), starting with a Foundations page. The optional UI layer comes later. See [Roadmap](#roadmap) for details.
 
 ## Why this exists
 
@@ -41,13 +41,14 @@ This playbook treats that as an engineering problem, not a prompting problem. It
 | Application and domain rules in `src/Application/AGENTS.md` and `src/Domain/AGENTS.md` | Done |
 | Testing rules in `tests/AGENTS.md` | Done |
 | Companion guide on dotnetdevs.io: hub and four layer pages | Done |
-| Foundations page (repository setup, instruction files, the verification loop) | Planned |
+| Foundations page (repository setup, instruction files, the verification loop) | Done |
 | UI layer (optional variant) | Later |
 
 ## Companion guide
 
-The [.NET AI Coding Playbook on dotnetdevs.io](https://dotnetdevs.io/playbook/) explains the reasoning behind the rules, one page per layer:
+The [.NET AI Coding Playbook on dotnetdevs.io](https://dotnetdevs.io/playbook/) explains the reasoning behind the rules. Start with the foundations, then go one page per layer:
 
+- [Foundations](https://dotnetdevs.io/playbook/foundations/)
 - [Data access (EF Core)](https://dotnetdevs.io/playbook/data-access/)
 - [API layer](https://dotnetdevs.io/playbook/api/)
 - [Application and domain](https://dotnetdevs.io/playbook/application-and-domain/)
