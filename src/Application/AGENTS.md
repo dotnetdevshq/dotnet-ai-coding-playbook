@@ -10,7 +10,7 @@ These rules apply to code in `src/Application`, in addition to the root `AGENTS.
 ## Dependencies
 
 - This project references `Domain` only. It must not use `Infrastructure`, `Api`, EF Core, or ASP.NET Core. An architecture test (`ApplicationDoesNotUseInfrastructureApiOrFrameworks`) fails the build when this is broken.
-- The only package is `Microsoft.Extensions.DependencyInjection.Abstractions`, for service registration. Do not add a package without stating why it is needed, as the root rules require.
+- The only package is `Microsoft.Extensions.DependencyInjection.Abstractions`, for service registration. Do not add a package without stating why it is needed, as the root rules require. An architecture test (`ApplicationUsesOnlyDomainAndDependencyInjectionAbstractions`) fails the build when another package is used, so a new one must be added to that test on purpose.
 - When a use case needs something from outside, such as storage, email, or another system, define an interface here and implement it in `Infrastructure`. See `ITodoRepository`. Why: the use case then depends on what it needs, not on how it is done, and it can be tested with a fake.
 - Shape each interface around what the use cases need, with one method per need. Do not expose `IQueryable<T>`, a `DbSet<T>`, or a generic repository with methods nobody calls.
 

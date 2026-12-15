@@ -6,7 +6,7 @@ These rules apply to code in `src/Infrastructure`, in addition to the root `AGEN
 
 - `Persistence/`: the `DbContext`, one `IEntityTypeConfiguration` class per entity, and the migrations.
 - One folder per feature (for example `Todos/`) with the implementations of the interfaces that the application layer defines.
-- `InfrastructureServiceRegistration.cs`: the only public type. Everything else is `internal`.
+- `InfrastructureServiceRegistration.cs`: the only public type. Everything else is `internal`, except the migrations, which the EF Core tools generate as public classes. An architecture test (`InfrastructureExposesOnlyItsServiceRegistration`) enforces this.
 
 The sample uses SQLite so that it runs without a database server. The rules below apply to any relational provider unless they say otherwise.
 
