@@ -4,6 +4,43 @@ Rules, guardrails, and a template that keep AI-written .NET code up to your stan
 
 > **Status: version 1.** The root rules, build guardrails, a Clean Architecture sample solution, data access with EF Core, and the rules for all four layers and for the tests are in place. The companion guide is live at [dotnetdevs.io/playbook](https://dotnetdevs.io/playbook/), starting with a Foundations page. The optional UI layer comes later. See [Roadmap](#roadmap) for details.
 
+## Quick start
+
+There are two ways in: run the sample as it is, or take one rule and its check into a repository you already have.
+
+### Try the sample
+
+You need:
+
+- The .NET 11 SDK. `global.json` pins it.
+- The .NET 10 runtime, to run the `net10.0` tests. Installing the .NET 10 SDK also installs it.
+
+Clone the repository and run these commands from its root:
+
+```bash
+dotnet restore
+dotnet build --no-restore
+dotnet test --no-build
+dotnet format --verify-no-changes
+```
+
+All four succeed on a fresh clone. They are the same commands that CI runs on every pull request, and the same loop an agent must pass before its work is done. The [Foundations page](https://dotnetdevs.io/playbook/foundations/) explains why. To change the playbook itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Use one rule in your own repository
+
+Start with one rule and the check behind it, not the whole template. The application layer's package rule is a good first one:
+
+- **The rule:** in [`src/Application/AGENTS.md`](src/Application/AGENTS.md), the application layer uses only `Domain` and `Microsoft.Extensions.DependencyInjection.Abstractions`.
+- **The check:** `ApplicationUsesOnlyDomainAndDependencyInjectionAbstractions` in [`tests/ArchitectureTests/LayerDependencyTests.cs`](tests/ArchitectureTests/LayerDependencyTests.cs), with the `AssertUsesOnly` and `IsPartOfDotNet` helpers in the same file.
+
+1. Copy the rule into the `AGENTS.md` of your matching project, and the test and its helpers into an xUnit test project that references that project.
+2. Change the type the test starts from and the list of allowed assemblies to match your project's boundaries.
+3. Break the rule once on purpose: add a package the layer must not use, and use one of its types. The check only sees assemblies that the compiled code uses, so a reference alone does not fail it.
+4. Run `dotnet test` and watch the check fail with a message that names the package.
+5. Undo the change, run `dotnet test` again, and see it pass.
+
+The [worked example on the Foundations page](https://dotnetdevs.io/playbook/foundations/#worked-example) shows this check catching a package that the older test missed.
+
 ## Why this exists
 
 AI coding agents write .NET code quickly. Without clear rules and automatic checks, they also break layer boundaries, write inefficient queries, skip tests, and drift away from the conventions of the codebase they are working in.
